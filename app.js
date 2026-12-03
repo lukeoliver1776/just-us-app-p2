@@ -12,7 +12,7 @@ const gamePage = require('./gamePage');
 const playState = require('./playState');
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -61,6 +61,6 @@ app.post('/game', function (req, res) {
     res.redirect('/game');
 });
 
-app.listen(port, function () {
+app.listen(port, '0.0.0.0', function () {
     console.log('Server is running on port ' + port);
 });
