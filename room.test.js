@@ -37,3 +37,9 @@ test('constructor rejects blank player two name', function () {
         new Room('Luke', '');
     }).toThrow("Player two's name cannot be null or blank.");
 });
+
+test('constructor rejects the same name for both players', function () {
+    expect(function () {
+        new Room('Luke', 'Luke');
+    }).toThrow('Player names cannot be the same.');
+});
