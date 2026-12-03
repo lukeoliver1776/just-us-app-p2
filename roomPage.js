@@ -30,25 +30,11 @@ function getFormHtml(errorMessage, playerOneName, playerTwoName) {
         '<form method="POST" action="/">' +
         "Player one's name: <input type=\"text\" name=\"playerOneName\" value=\"" + playerOneName + '"><br><br>' +
         "Player two's name: <input type=\"text\" name=\"playerTwoName\" value=\"" + playerTwoName + '"><br><br>' +
-        errorLine +
         '<button type="submit">Start Game</button>' +
+        errorLine +
         '</form>';
 }
 
-/**
- * Builds the page shown after a room is created.
- *
- * @param {object} room a Room with two player names
- * @return {string} HTML that shows both names
- */
-function getCreatedHtml(room) {
-    return '<h1>Create Your Room</h1>' +
-        '<p>Player one: ' + room.getPlayerOneName() + '</p>' +
-        '<p>Player two: ' + room.getPlayerTwoName() + '</p>' +
-        '<p><a href="/">Back</a></p>';
-}
-
 module.exports = {
-    getFormHtml: getFormHtml,
-    getCreatedHtml: getCreatedHtml
+    getFormHtml: getFormHtml
 };

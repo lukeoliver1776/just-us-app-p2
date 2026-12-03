@@ -12,6 +12,9 @@ function Room(playerOneName, playerTwoName) {
     if (playerTwoName == null || playerTwoName.trim() == '') {
         throw new Error("Player two's name cannot be null or blank.");
     }
+    if (playerOneName.trim() == playerTwoName.trim()) {
+        throw new Error('Player names cannot be the same.');
+    }
 
     this.playerOneName = playerOneName;
     this.playerTwoName = playerTwoName;
